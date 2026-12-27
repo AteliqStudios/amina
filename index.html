@@ -79,7 +79,6 @@ p{font:500 2rem/38px Caveat,cursive;margin:0}
     <h1>Amina,</h1>
     <p>uh so like, I could not think of any other way to ask for your number.</p>
     <p style="text-align:right;margin-top:38px">Abdullah</p>
-    <p id="after" hidden>ok that was pretty scary</p>
     <div class="row">
       <a class="btn" id="yes" href="https://wa.me/27780120351?text=heyy%20handsome" target="_blank" rel="noopener">yes</a>
       <button class="btn no">maybe</button>
@@ -87,10 +86,9 @@ p{font:500 2rem/38px Caveat,cursive;margin:0}
     </div>
   </article>
   <div id="list" class="paper" hidden>
+    <h1>mission successful</h1>
     <p>list of things we needa do after you say yes</p>
-    <label class="todo"><input type="checkbox">bowling</label>
-    <label class="todo"><input type="checkbox">football</label>
-    <label class="todo"><input type="checkbox">a sprint</label>
+    <p>bowling<br>football<br>a sprint</p>
   </div>
 </main>
 <script>
@@ -131,10 +129,14 @@ document.querySelectorAll(".no").forEach(b=>{
   b.addEventListener("touchstart",e=>{e.preventDefault();flee(b)},{passive:false});
   b.addEventListener("click",()=>flee(b));
 });
-$("yes").addEventListener("click",()=>{
-  $("after").hidden=false;
+function finish(){
+  $("closed").style.display="none";
+  $("letter").style.display="none";
   $("list").hidden=false;
-  setTimeout(()=>$("list").scrollIntoView({behavior:"smooth"}),100);
+  document.querySelectorAll(".run").forEach(b=>b.remove());
+}
+$("yes").addEventListener("click",()=>{
+  setTimeout(finish,400);
   document.querySelectorAll(".run").forEach(b=>b.remove());
   for(let i=0;i<14;i++)add("petal","🌹",`left:${rnd()*100}vw;font-size:${18+rnd()*18}px;animation-duration:${3+rnd()*3}s;animation-delay:${rnd()}s`);
 });
