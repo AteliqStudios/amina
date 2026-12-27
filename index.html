@@ -61,13 +61,18 @@ p{font:500 2rem/38px Caveat,cursive;margin:0}
         <path d="M80 55 62 115l14-9 10 11 6-60zM90 55l18 60-14-9-10 11-6-60z"/>
         <path d="M85 55C55 10 8 12 14 48s48 30 71 7zM85 55c30-45 77-43 71-7s-48 30-71 7z"/>
         <rect x="70" y="40" width="30" height="30" rx="9"/>
+        <path d="M85 31c13-2 25 8 24 22 3 13-9 25-23 23-14 3-27-8-25-22-2-13 10-24 24-23z"/>
+        <text x="85" y="65" text-anchor="middle" font-family="Caveat,cursive" font-size="34" font-weight="700" fill="#fdf6f2" stroke="none">A</text>
       </g>
     </svg>
     <small>tap the ribbon</small>
   </div>
   <article id="letter" class="paper">
+    <svg aria-hidden="true" viewBox="0 0 80 110" style="position:absolute;top:14px;right:14px;width:62px;rotate:19deg;opacity:.8"><path d="M40 45q-6 30 4 60M42 78q16-2 20-16-17 0-20 16" fill="none" stroke="#7d8a5c" stroke-width="2.5"/><path d="M40 40C22 38 14 18 29 14q9-1 11 16C40 6 59 4 61 17q0 13-19 21 22-7 25 7-5 16-26-3 7 22-8 22-14-4-4-22-20 14-24-1 2-14 25-1z" fill="#c2607a" opacity=".75"/><circle cx="40" cy="39" r="5" fill="#c9a15a"/></svg>
     <h1>Amina,</h1>
     <p>uh so like, I could not think of any other way to ask for your number.</p>
+    <p style="text-align:right;margin-top:38px">Abdullah</p>
+    <p id="after" hidden>ok that was pretty scary</p>
     <div class="row">
       <a class="btn" id="yes" href="https://wa.me/27780120351?text=heyy%20handsome" target="_blank" rel="noopener">yes</a>
       <button class="btn no">maybe</button>
@@ -81,6 +86,10 @@ function add(cls,text,css){const e=document.createElement("span");e.className=cl
 let opened=false;
 function openIt(){
   if(opened)return;opened=true;
+  try{const a=new(window.AudioContext||window.webkitAudioContext)(),len=a.sampleRate*.6,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=(rnd()*2-1)*Math.sin(Math.PI*i/len)*(rnd()<.08?1:.25);
+    const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.type="highpass";f.frequency.value=2500;g.gain.value=.12;
+    src.buffer=buf;src.connect(f).connect(g).connect(a.destination);src.start()}catch(e){}
   $("closed").classList.add("open");
   setTimeout(()=>{$("closed").style.display="none";$("letter").style.display="flex"},750);
 }
@@ -110,6 +119,7 @@ document.querySelectorAll(".no").forEach(b=>{
   b.addEventListener("click",()=>flee(b));
 });
 $("yes").addEventListener("click",()=>{
+  $("after").hidden=false;
   document.querySelectorAll(".run").forEach(b=>b.remove());
   for(let i=0;i<14;i++)add("petal","🌹",`left:${rnd()*100}vw;font-size:${18+rnd()*18}px;animation-duration:${3+rnd()*3}s;animation-delay:${rnd()}s`);
 });
